@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="Портфолио разработчика: современные сайты, интерфейсы и цифровые продукты.">
+<title>Код. Дизайн. Развитие. — Портфолио разработчика</title>
+<style>
+:root{--bg:#08080d;--panel:#11111a;--text:#f5f4fb;--muted:#a6a4b4;--purple:#a855f7;--blue:#8d9dff;--line:rgba(255,255,255,.12);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 12%,rgba(113,64,200,.18),transparent 34%),radial-gradient(ellipse at 8% 65%,rgba(64,78,180,.12),transparent 35%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{height:76px;display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(8,8,13,.68);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.08em;font-size:25px}.brand span{color:var(--purple)}
+nav{display:flex;gap:34px;color:#d0ceda;font-size:13px}nav a{transition:color .25s}nav a:hover{color:#c58cff}.nav-cta,.button{border:1px solid var(--line);border-radius:999px;padding:12px 19px;font-size:13px;transition:.3s;display:inline-flex;align-items:center;gap:10px}
+.nav-cta:hover,.button:hover{transform:translateY(-3px);border-color:#b77aff;box-shadow:0 8px 35px #8e3fff33}
+.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{min-height:690px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:76px 0 56px;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c39bff;margin-bottom:22px}
+h1{font-size:clamp(54px,7vw,94px);line-height:.96;letter-spacing:-.075em;margin:0 0 24px;font-weight:750}
+.gradient{background:linear-gradient(100deg,#fff 5%,#c9b0ff 48%,#8d7cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,21px);line-height:1.55;color:#c3c0cf;max-width:510px;margin:0 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.button.primary{background:#f4f1ff;color:#15121d;border-color:#f4f1ff;font-weight:650}.button.ghost{color:#f5f4fb}
+.note{font-size:12px;color:#777486;margin-top:24px}
+.phone-stage{height:520px;display:grid;place-items:center;position:relative;perspective:1000px}
+.orbit{position:absolute;width:480px;height:480px;border:1px solid rgba(177,134,255,.28);border-radius:50%;box-shadow:0 0 90px #8a45ff20,inset 0 0 90px #8a45ff12;animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(177,134,255,.2);border-radius:50%;inset:38px}.orbit:after{inset:85px}
+.phone{width:230px;height:455px;border-radius:42px;padding:9px;background:linear-gradient(135deg,#d9d5e8,#393747 24%,#09090e 55%,#a7a0bc);box-shadow:25px 35px 90px #000b,0 0 80px #9a5aff30;transform:rotate(-9deg) rotateY(-12deg);position:relative;animation:float 6s ease-in-out infinite}
+.phone-screen{height:100%;border-radius:34px;overflow:hidden;position:relative;background:radial-gradient(circle at 75% 22%,#b5a0ff 0,transparent 25%),radial-gradient(circle at 20% 65%,#5435a0 0,transparent 35%),linear-gradient(145deg,#10101b,#090910 70%)}
+.phone-screen:before{content:"";position:absolute;width:240px;height:330px;border:2px solid #d6c6ff88;border-radius:50%;transform:rotate(38deg);left:30px;top:80px;box-shadow:0 0 35px #a76cff77}
+.phone-screen:after{content:"";position:absolute;width:200px;height:290px;border:2px solid #9e82ff88;border-radius:50%;transform:rotate(-38deg);left:-50px;top:135px}
+.dynamic-island{position:absolute;z-index:2;top:13px;left:50%;transform:translateX(-50%);width:75px;height:20px;border-radius:20px;background:#020205}
+.camera{position:absolute;z-index:3;top:25px;left:23px;width:76px;height:76px;border-radius:24px;background:linear-gradient(140deg,#4c4a59,#171620);border:1px solid #aaa5b7;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px}
+.lens{border-radius:50%;background:radial-gradient(circle at 35% 35%,#8192bd 0 8%,#111827 18%,#020308 60%);border:2px solid #6d6a7c}
+.phone-logo{position:absolute;z-index:4;bottom:110px;left:0;right:0;text-align:center;color:#ffffff55;font-size:35px}
+.float-tag{position:absolute;z-index:4;padding:12px 16px;border:1px solid #ffffff24;background:#171522bd;backdrop-filter:blur(15px);border-radius:15px;font-size:12px;color:#e5ddff;box-shadow:0 15px 40px #0005}
+.tag-one{top:85px;right:-5px}.tag-two{bottom:75px;left:-5px}
+.section{padding:90px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.kicker{font-size:12px;color:#b98cff;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.06em;line-height:1.03;margin:0}
+.section-desc{max-width:390px;color:var(--muted);line-height:1.6;font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature,.project,.skill-card{background:linear-gradient(145deg,#171621,#0e0e15);border:1px solid var(--line);border-radius:24px;padding:25px;transition:transform .35s,border-color .35s,background .35s}
+.feature:hover,.project:hover,.skill-card:hover{transform:translateY(-7px);border-color:#a66bfa77;background:linear-gradient(145deg,#211a30,#101018)}
+.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#9c61f322;color:#c39bff;font-size:21px;margin-bottom:25px}
+.feature h3,.skill-card h3{font-size:17px;margin:0 0 9px}.feature p,.skill-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.about-panel{border:1px solid #ffffff20;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 80% 70%,#6542a044,transparent 45%),linear-gradient(120deg,#17151f,#0c0c13);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative}
+.about-panel h2{margin-bottom:20px}.about-panel p{color:#bcb9c9;line-height:1.7;max-width:490px}
+.code-window{border:1px solid #ffffff22;border-radius:18px;background:#090a10e8;box-shadow:0 25px 70px #0008;overflow:hidden;transform:rotate(2deg)}
+.window-bar{height:40px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;gap:7px;padding:0 14px}.dot{width:8px;height:8px;border-radius:50%;background:#ff6b7b}.dot:nth-child(2){background:#ffc46b}.dot:nth-child(3){background:#75d99b}
+.code{padding:22px;font:12px/2.05 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c5c6d6;white-space:pre}.purple{color:#c792ff}.blue{color:#89ddff}.green{color:#c3e88d}.orange{color:#f7c77b}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{padding:0;overflow:hidden}.project-art{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 70% 30%,#7d51c8aa,transparent 35%),linear-gradient(135deg,#202036,#0a0a11);font-size:54px}.project:nth-child(2) .project-art{background:radial-gradient(circle at 30% 30%,#3d8eaf88,transparent 40%),linear-gradient(135deg,#18232c,#0a0a11)}.project:nth-child(3) .project-art{background:radial-gradient(circle at 70% 30%,#bb7b5888,transparent 40%),linear-gradient(135deg,#30201d,#0a0a11)}
+.project-info{padding:22px}.project-info h3{margin:0 0 8px;font-size:18px}.project-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;margin-top:17px;border:1px solid #ffffff20;border-radius:30px;padding:6px 10px;color:#c7b4ee;font-size:11px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.skill-card{padding:22px}.skill-card strong{display:block;color:#d2b4ff;font-size:13px;margin-top:14px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}.why-item{padding:20px 10px;border-right:1px solid #ffffff12}.why-item:last-child{border:0}.why-icon{font-size:26px;color:#c28aff;margin-bottom:15px}.why-item h3{font-size:15px;margin:0 0 8px}.why-item p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.contact{padding:55px;border-radius:30px;border:1px solid #ffffff24;background:radial-gradient(ellipse at 75% 100%,#7b45cf66,transparent 45%),linear-gradient(110deg,#181620,#0d0d14);display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact p{color:#bbb8c8;margin:12px 0 0}.contact h2{max-width:620px}
+footer{padding:32px 0 40px;border-top:1px solid #ffffff18;margin-top:70px;color:#8f8c9d;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.socials{display:flex;gap:18px}.socials a:hover{color:#c58cff}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-9deg) rotateY(-12deg)}50%{transform:translateY(-17px) rotate(-6deg) rotateY(-8deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:850px){nav{gap:16px}.hero{grid-template-columns:1fr;padding-top:55px}.phone-stage{height:470px}.feature-grid,.skills{grid-template-columns:repeat(2,1fr)}.about-panel{grid-template-columns:1fr;padding:32px}.project-grid{grid-template-columns:1fr 1fr}.section-head{display:block}.section-desc{margin-top:16px}}
+@media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}header{height:65px}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:22px;background:#101018;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.nav-cta{display:none}.menu{display:block}.hero{padding:55px 0 25px;min-height:auto}h1{font-size:58px}.phone-stage{height:400px}.phone{transform:scale(.82) rotate(-9deg)}.orbit{width:360px;height:360px}.tag-one{right:0}.tag-two{left:0}.section{padding:65px 0}.feature-grid,.project-grid,.skills{grid-template-columns:1fr 1fr}.feature{padding:19px}.about-panel{padding:25px}.code{font-size:10px;padding:15px}.why-grid{grid-template-columns:1fr 1fr}.why-item:nth-child(2){border-right:0}.contact{padding:30px;display:block}.contact .button{margin-top:24px}.footer-inner{flex-direction:column;text-align:center}.socials{order:2}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="На главную">dev<span>.</span></a>
+<nav id="nav"><a href="#features">Возможности</a><a href="#about">Обо мне</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a></nav>
+<a class="nav-cta" href="#contact">Начать проект ↗</a><button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+<div class="hero-copy reveal">
+<div class="eyebrow">ПОРТФОЛИО · РАЗРАБОТКА · ИДЕИ</div>
+<h1>Код.<br><span class="gradient">Дизайн.</span><br>Развитие.</h1>
+<p class="lead">Создаю цифровые впечатления, изучаю новые технологии и превращаю идеи в работающие проекты.</p>
+<div class="hero-actions"><a class="button primary" href="#projects">Смотреть проекты <span>↗</span></a><a class="button ghost" href="#about">Познакомиться</a></div>
+<div class="note">От первой строки кода — к большим идеям.</div>
+</div>
+<div class="phone-stage reveal" aria-label="Концептуальный смартфон iPhone 18">
+<div class="orbit"></div><div class="float-tag tag-one">✦ Новое поколение идей</div><div class="float-tag tag-two">iPhone 18 · концепт</div>
+<div class="phone"><div class="phone-screen"><div class="dynamic-island"></div><div class="camera"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="lens"></i></div><div class="phone-logo">✦</div></div></div>
+</div>
+</section>
+<section class="wrap section" id="features">
+<div class="section-head reveal"><div><div class="kicker">МОЙ ПОДХОД</div><h2>Больше, чем<br><span class="gradient">просто код.</span></h2></div><p class="section-desc">Мне важно не только, чтобы всё работало. Я стремлюсь создавать понятные, быстрые и визуально цельные цифровые продукты.</p></div>
+<div class="feature-grid">
+<article class="feature reveal"><div class="icon">✧</div><h3>Чистый дизайн</h3><p>Минимализм, внимание к деталям и удобство на каждом экране.</p></article>
+<article class="feature reveal"><div class="icon">⌘</div><h3>Современный код</h3><p>Актуальные инструменты, понятная структура и аккуратная реализация.</p></article>
+<article class="feature reveal"><div class="icon">↗</div><h3>Адаптивность</h3><p>Сайт выглядит отлично на смартфонах, планшетах и компьютерах.</p></article>
+<article class="feature reveal"><div class="icon">✦</div><h3>Постоянный рост</h3><p>Изучаю новое, экспериментирую и улучшаю свои навыки каждый день.</p></article>
+</div>
+</section>
+<section class="wrap section" id="about">
+<div class="about-panel reveal"><div><div class="kicker">О РАЗРАБОТЧИКЕ</div><h2>Любопытство.<br><span class="gradient">Практика. Рост.</span></h2><p>Я развиваюсь в программировании и использую каждый проект как возможность стать лучше. Здесь будут мои эксперименты, учебные работы и законченные проекты.</p><a class="button ghost" href="#contact">Обсудить идею ↗</a></div>
+<div class="code-window"><div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="code"><span class="purple">const</span> developer = {<br> &nbsp; mindset: <span class="green">"keep learning"</span>,<br> &nbsp; passion: <span class="green">"building ideas"</span>,<br> &nbsp; creativity: <span class="blue">true</span>,<br> &nbsp; limits: <span class="orange">"none"</span><br>};<br><br><span class="purple">function</span> <span class="blue">buildFuture</span>() {<br> &nbsp; return <span class="green">"one line at a time"</span>;<br>}</div></div>
+</div>
+</section>
+<section class="wrap section" id="projects">
+<div class="section-head reveal"><div><div class="kicker">ИЗБРАННОЕ</div><h2>Проекты и<br><span class="gradient">эксперименты.</span></h2></div><p class="section-desc">Небольшая витрина работ. Замени демонстрационные карточки своими проектами, когда будешь готов.</p></div>
+<div class="project-grid">
+<article class="project reveal"><div class="project-art">◈</div><div class="project-info"><h3>Веб-проект</h3><p>Современная страница с выразительной типографикой и адаптивной сеткой.</p><span class="pill">HTML · CSS · JS</span></div></article>
+<article class="project reveal"><div class="project-art">⌘</div><div class="project-info"><h3>Интерфейс приложения</h3><p>Концепция удобного интерфейса с акцентом на простоту взаимодействия.</p><span class="pill">UI · UX · Прототип</span></div></article>
+<article class="project reveal"><div class="project-art">✳</div><div class="project-info"><h3>Творческий эксперимент</h3><p>Место для смелых идей, новых эффектов и изучения технологий.</p><span class="pill">Исследование · Дизайн</span></div></article>
+</div>
+</section>
+<section class="wrap section" id="skills">
+<div class="section-head reveal"><div><div class="kicker">ИНСТРУМЕНТЫ</div><h2>Технологии<br><span class="gradient">в работе.</span></h2></div><p class="section-desc">Список можно обновлять по мере того, как осваиваешь новые языки и инструменты.</p></div>
+<div class="skills">
+<div class="skill-card reveal"><div class="icon">⌁</div><h3>HTML & CSS</h3><p>Структура, стили, адаптивная вёрстка.</p><strong>WEB FOUNDATION</strong></div>
+<div class="skill-card reveal"><div class="icon">JS</div><h3>JavaScript</h3><p>Интерактивность и логика интерфейсов.</p><strong>INTERACTIVITY</strong></div>
+<div class="skill-card reveal"><div class="icon">⚛</div><h3>Frameworks</h3><p>Изучение современных библиотек и подходов.</p><strong>IN PROGRESS</strong></div>
+<div class="skill-card reveal"><div class="icon">⌘</div><h3>Git & Tools</h3><p>Рабочий процесс, версии и инструменты.</p><strong>WORKFLOW</strong></div>
+</div>
+</section>
+<section class="wrap section">
+<div class="kicker reveal">ПОЧЕМУ ЭТО ВАЖНО</div><h2 class="reveal">Детали создают <span class="gradient">впечатление.</span></h2>
+<div class="why-grid" style="margin-top:30px">
+<div class="why-item reveal"><div class="why-icon">ϟ</div><h3>Современный подход</h3><p>Не боюсь пробовать новые решения.</p></div>
+<div class="why-item reveal"><div class="why-icon">▥</div><h3>Постоянное развитие</h3><p>Каждый проект — новый опыт.</p></div>
+<div class="why-item reveal"><div class="why-icon">♡</div><h3>Внимание к деталям</h3><p>Стараюсь делать качественно.</p></div>
+<div class="why-item reveal"><div class="why-icon">✦</div><h3>Ориентир на результат</h3><p>Идеи должны становиться реальностью.</p></div>
+</div>
+</section>
+<section class="wrap section" id="contact"><div class="contact reveal"><div><div class="kicker">ЕСТЬ ИДЕЯ?</div><h2>Давайте создадим<br><span class="gradient">что-то интересное.</span></h2><p>Открыт к общению, новым задачам и совместным проектам.</p></div><a class="button primary" href="mailto:hello@example.com?subject=Новый%20проект">Связаться ↗</a></div></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top">dev<span>.</span></a><div>© 2026 · Портфолио разработчика</div><div class="socials"><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div><div>Создаю. Развиваюсь. Вдохновляюсь.</div></div></footer>
+<script>
+const observer = new IntersectionObserver((entries)=>{entries.forEach((entry)=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const menu=document.getElementById('menu'), nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{nav.classList.toggle('open');menu.textContent=nav.classList.contains('open')?'×':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰'}));
+</script>
+</body></html>
